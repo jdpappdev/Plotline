@@ -1,0 +1,2 @@
+# Match Prettier's LF expectation on every platform.
+* text=auto eol=lf
