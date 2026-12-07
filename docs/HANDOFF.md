@@ -2,7 +2,7 @@
 
 ## Start here
 
-Requirements: Node.js 20 or newer and npm 10 or newer.
+Use the [Node.js and npm versions listed in the README](../README.md#setup) before installing dependencies.
 
 ```sh
 npm ci

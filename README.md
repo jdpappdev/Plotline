@@ -6,7 +6,7 @@ Plotline is a workspace engineering and design tracking prototype with a polishe
 
 ## Setup
 
-1. Ensure Node.js 20+ and npm 10+ are installed.
+1. Use Node.js 22.13 or later in the 22.x line, Node.js 24.x, or Node.js 26.x, with npm 10 or newer.
 2. Install dependencies:
    ```bash
    npm ci
