@@ -1,6 +1,9 @@
 import { FocusSession, Project, TaskItem } from '../types';
 import { computeDaysAgoFromIso, getSessionSeconds, SECONDS_PER_HOUR } from './time';
 import { isTaskCompletedInRange } from './tasks';
+import { escapeCsvCell } from '../../utils/csv';
+
+export { escapeCsvCell };
 
 export const WEEKLY_REPORT_HEADERS = [
   'Task Title',
@@ -16,14 +19,6 @@ export interface WeeklyReportRow {
   category: string;
   completionDate: string;
   loggedHours: number;
-}
-
-export function escapeCsvCell(value: string | number | null | undefined): string {
-  const text = String(value ?? '');
-  if (/[",\r\n]/.test(text)) {
-    return `"${text.replace(/"/g, '""')}"`;
-  }
-  return text;
 }
 
 export function deriveWeeklyReportRows(

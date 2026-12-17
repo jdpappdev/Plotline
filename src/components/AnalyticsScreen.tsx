@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronDown, Download } from 'lucide-react';
 import { usePlotlineStore } from '../store';
+import { escapeCsvCell } from '../utils/csv';
 import { Project, TeamMember } from '../domain/types';
 import {
   AnalyticsRangeKey,
@@ -397,13 +398,9 @@ export default function AnalyticsScreen() {
   const downloadCsv = (filename: string, rows: Array<Record<string, string | number>>) => {
     if (rows.length === 0) return;
     const headers = Object.keys(rows[0]);
-    const escapeCsv = (value: string | number) => {
-      const text = String(value ?? '');
-      return /[",\r\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
-    };
     const csv = [
       headers.join(','),
-      ...rows.map((row) => headers.map((header) => escapeCsv(row[header])).join(',')),
+      ...rows.map((row) => headers.map((header) => escapeCsvCell(row[header])).join(',')),
     ].join('\r\n');
     const blob = new Blob([new Uint8Array([0xef, 0xbb, 0xbf]), csv], {
       type: 'text/csv;charset=utf-8',

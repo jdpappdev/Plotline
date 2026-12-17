@@ -62,6 +62,13 @@ describe('weeklyReport CSV derivation', () => {
     expect(escapeCsvCell('Line 1\r\n"Quoted", comma')).toBe('"Line 1\r\n""Quoted"", comma"');
   });
 
+  it('keeps formula-like text values inert in spreadsheet CSV imports', () => {
+    expect(escapeCsvCell('=SUM(A1:A2)')).toBe("'=SUM(A1:A2)");
+    expect(escapeCsvCell('  @SUM(A1:A2)')).toBe("'  @SUM(A1:A2)");
+    expect(escapeCsvCell('\t+1+1')).toBe("'\t+1+1");
+    expect(escapeCsvCell(-12)).toBe('-12');
+  });
+
   it('filters to the previous 7-day reporting window and exports actual task completion and focus-time data', () => {
     const tasks: TaskItem[] = [
       {
